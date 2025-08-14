@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editkaro.in Portfolio</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #121212;
+        color: #f0f0f0;
+      }
+      header {
+        text-align: center;
+        padding: 40px 20px;
+      }
+      header h1 {
+        font-size: 2.5rem;
+        color: #00f2fe;
+      }
+      header p {
+        font-size: 1.1rem;
+        color: #ccc;
+      }
+      .about {
+        max-width: 800px;
+        margin: auto;
+        padding: 20px;
+        text-align: center;
+        color: #bbb;
+      }
+      .filters {
+        text-align: center;
+        margin: 20px 0;
+      }
+      .filters button {
+        margin: 5px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        background: linear-gradient(45deg, #4facfe, #00f2fe);
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .filters button:hover {
+        background: linear-gradient(45deg, #43e97b, #38f9d7);
+      }
+      .portfolio {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+      }
+      .item {
+        background: #1e1e1e;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+      }
+      .item img {
+        width: 100%;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+      .item:hover img {
+        transform: scale(1.05);
+      }
+      .item p {
+        padding: 10px;
+        font-size: 0.9rem;
+        color: #ddd;
+        text-align: center;
+      }
+      footer {
+        background: #1a1a1a;
+        color: #ccc;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+      }
+      footer a {
+        color: #00f2fe;
+        text-decoration: none;
+      }
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      .lightbox-content {
+        position: relative;
+        background: #000;
+        width: 80%;
+        max-width: 800px;
+      }
+      .lightbox-content video {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        font-size: 1.5rem;
+        color: #f0f0f0;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Editkaro.in Portfolio</h1>
+      <p>Showcasing Our Best Work — Updated: 14/08/2025</p>
+    </header>
+
+    <section class="about">
+      <p>
+        Welcome to Editkaro.in, a creative hub for video editing and social
+        media marketing. We specialize in content ranging from short-form videos
+        and ads to cinematic edits that help brands shine.
+      </p>
+    </section>
+
+    <section class="filters">
+      <button onclick="filterSelection('all')">All</button>
+      <button onclick="filterSelection('short')">Short-form Videos</button>
+      <button onclick="filterSelection('ads')">Ads</button>
+      <button onclick="filterSelection('color')">Color Grading</button>
+    </section>
+
+    <section class="portfolio">
+      <div
+        class="item short"
+        data-video="https://www.w3schools.com/html/mov_bbb.mp4"
+      >
+        <img
+          src="https://dummyimage.com/600x400/000/fff&text=Short+Video"
+          alt="Short Video"
+        />
+        <p>Short Video – Code Screen</p>
+      </div>
+      <div
+        class="item ads"
+        data-video="https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4"
+      >
+        <img
+          src="https://dummyimage.com/600x400/222/fff&text=Ad+Video"
+          alt="Ad Video"
+        />
+        <p>Ad Video – Cute Baby</p>
+      </div>
+      <div
+        class="item color"
+        data-video="https://sample-videos.com/video321/mp4/720/sample-5s.mp4"
+      >
+        <img
+          src="https://dummyimage.com/600x400/333/fff&text=Color+Grading"
+          alt="Color Grading"
+        />
+        <p>Color Grading – City Trails</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Contact Us:
+        <a href="mailto:himanshuchauhan9963@gmail.com"
+          >himanshuchauhan9963@gmail.com</a
+        >
+      </p>
+      <p>© 2025 Editkaro.in</p>
+    </footer>
+
+    <!-- Lightbox for video preview -->
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-content">
+        <span class="lightbox-close" onclick="closeLightbox()">×</span>
+        <video id="lb-video" controls autoplay></video>
+      </div>
+    </div>
+
+    <script>
+      function filterSelection(cat) {
+        const items = document.getElementsByClassName("item");
+        for (let item of items) {
+          item.style.display =
+            cat === "all" || item.className.includes(cat) ? "block" : "none";
+        }
+      }
+      filterSelection("all");
+
+      document.querySelectorAll(".item").forEach((item) => {
+        item.addEventListener("click", () => {
+          document.getElementById("lb-video").src =
+            item.getAttribute("data-video");
+          document.getElementById("lightbox").style.display = "flex";
+        });
+      });
+
+      function closeLightbox() {
+        const lb = document.getElementById("lightbox");
+        lb.style.display = "none";
+        const video = document.getElementById("lb-video");
+        video.pause();
+        video.src = "";
+      }
+    </script>
+  </body>
+</html>

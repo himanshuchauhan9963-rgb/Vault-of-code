@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Recipe Card – Chocolate Cake</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #121212;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(45deg, #4facfe, #00f2fe);
+        animation: fadeIn 1s ease-in-out;
+      }
+      header h1 {
+        margin: 0;
+        color: #fff;
+        font-size: 2.5rem;
+      }
+      header p {
+        color: #eee;
+      }
+      .container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: #1e1e1e;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      h2 {
+        color: #00f2fe;
+      }
+      button {
+        background: linear-gradient(45deg, #4facfe, #00f2fe);
+        border: none;
+        padding: 8px 15px;
+        margin: 5px 0;
+        border-radius: 5px;
+        cursor: pointer;
+        color: #fff;
+        font-size: 0.9rem;
+      }
+      button:hover {
+        background: linear-gradient(45deg, #43e97b, #38f9d7);
+      }
+      ul,
+      ol {
+        padding-left: 20px;
+      }
+      li {
+        margin: 5px 0;
+        transition: 0.3s;
+      }
+      li:hover {
+        color: #43e97b;
+        transform: translateX(5px);
+      }
+      .hidden {
+        display: none;
+      }
+      .highlight {
+        background: #333;
+        padding: 5px;
+        border-radius: 5px;
+      }
+      .timer {
+        font-size: 1.2rem;
+        margin-top: 10px;
+        color: #43e97b;
+      }
+      img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+      .progress-container {
+        width: 100%;
+        background: #333;
+        height: 10px;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 15px;
+      }
+      .progress-bar {
+        height: 10px;
+        background: #00f2fe;
+        width: 0%;
+        transition: width 0.5s ease-in-out;
+      }
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 1.8rem;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Chocolate Cake Recipe</h1>
+      <p>Updated: 14/08/2025</p>
+    </header>
+
+    <div class="container">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Chocolate_cake.jpg"
+        alt="Chocolate Cake"
+      />
+
+      <h2>Preparation Time & Serving Size</h2>
+      <p><b>Prep Time:</b> 30 mins | <b>Serves:</b> 8 people</p>
+
+      <button onclick="toggleSection('ingredients')">
+        Show/Hide Ingredients
+      </button>
+      <ul id="ingredients" class="hidden">
+        <li>2 cups flour</li>
+        <li>1.5 cups sugar</li>
+        <li>0.5 cup cocoa powder</li>
+        <li>1 tsp baking powder</li>
+        <li>2 eggs</li>
+        <li>1 cup milk</li>
+        <li>0.5 cup vegetable oil</li>
+        <li>1 tsp vanilla extract</li>
+      </ul>
+
+      <button onclick="toggleSection('steps')">Show/Hide Steps</button>
+      <ol id="steps" class="hidden">
+        <li>Preheat oven to 180°C (350°F).</li>
+        <li>Mix dry ingredients in a bowl.</li>
+        <li>Add eggs, milk, oil, and vanilla; mix well.</li>
+        <li>Pour into a greased baking pan.</li>
+        <li>Bake for 30–35 minutes.</li>
+        <li>Cool before serving.</li>
+      </ol>
+
+      <button onclick="startCooking()">Start Cooking</button>
+      <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="timer" id="timer"></div>
+
+      <button onclick="printRecipe()">Print Recipe</button>
+    </div>
+
+    <script>
+      let currentStep = 0;
+      let cookingInterval;
+
+      function toggleSection(id) {
+        document.getElementById(id).classList.toggle("hidden");
+      }
+
+      function startCooking() {
+        const steps = document.querySelectorAll("#steps li");
+        if (steps.length === 0) return;
+
+        currentStep = 0;
+        steps.forEach((step) => step.classList.remove("highlight"));
+        document.getElementById("timer").textContent = "Cooking started!";
+        updateProgressBar(0);
+
+        cookingInterval = setInterval(() => {
+          if (currentStep > 0)
+            steps[currentStep - 1].classList.remove("highlight");
+          if (currentStep < steps.length) {
+            steps[currentStep].classList.add("highlight");
+            document.getElementById("timer").textContent = `Step ${
+              currentStep + 1
+            } of ${steps.length}`;
+            updateProgressBar(((currentStep + 1) / steps.length) * 100);
+            currentStep++;
+          } else {
+            clearInterval(cookingInterval);
+            document.getElementById("timer").textContent = "Cooking complete!";
+            updateProgressBar(100);
+          }
+        }, 3000);
+      }
+
+      function updateProgressBar(percent) {
+        document.getElementById("progress-bar").style.width = percent + "%";
+      }
+
+      function printRecipe() {
+        window.print();
+      }
+    </script>
+  </body>
+</html>
